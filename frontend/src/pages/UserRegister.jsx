@@ -21,6 +21,8 @@ const UserRegister = () => {
             fullName,
             email,
             password
+        },{
+            withCredentials:true //! used to save the token in the cookies
         })
 
         console.log(response.data); 

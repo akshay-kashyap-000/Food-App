@@ -1,0 +1,99 @@
+.create-root{min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:18px;background:transparent}
+
+.create-card{width:100%;max-width:520px;background:var(--surface);color:var(--text);border-radius:12px;padding:18px;box-shadow:var(--shadow);border:1px solid var(--border)}
+
+.create-title{font-size:1.15rem;margin:0 0 12px 0}
+
+.create-form{display:flex;flex-direction:column;gap:12px}
+
+.form-field{display:flex;flex-direction:column;gap:8px}
+.form-field label{font-size:0.9rem;color:var(--muted);font-weight:600}
+.form-field input[type="text"],
+.form-field input[type="file"],
+.form-field textarea{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--input-bg);color:var(--text);outline:none;font-size:0.98rem}
+
+.form-field input[type="file"]{padding:8px}
+
+.preview{width:100%;border-radius:8px;overflow:hidden;background:var(--input-bg);display:flex;align-items:center;justify-content:center}
+.preview {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--input-bg);
+  padding: 0;
+}
+.preview video {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+  background: #000;
+}
+
+/* Make the preview fill the available UI area — large on mobile, constrained on desktop */
+.preview{height:60vh;max-height:520px;min-height:260px}
+@media (min-width:768px){
+  .preview{height:360px}
+}
+
+.video-input{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  border-radius:10px;
+  border:1px dashed var(--border);
+  background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.01));
+  cursor:pointer;
+}
+.video-input svg{color:var(--primary);flex-shrink:0}
+.video-input-text{display:flex;flex-direction:column}
+.video-input-title{font-weight:700}
+.video-input-sub{color:var(--muted);font-size:0.9rem}
+.video-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.video-filename{font-size:0.95rem;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.video-input:focus{outline:none;box-shadow:0 6px 18px rgba(37,99,235,0.06)}
+
+.actions-row{display:flex;justify-content:flex-end;margin-top:6px}
+
+/* Improved primary button styling for CreateFood page */
+.actions-row .btn{
+  background: linear-gradient(90deg, var(--primary), #7dd3fc);
+  color: var(--primary-contrast);
+  padding: 12px 18px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.12);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+.actions-row .btn:hover:not(:disabled){
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(37,99,235,0.14);
+}
+.actions-row .btn:active:not(:disabled){ transform: translateY(0) }
+.actions-row .btn[disabled]{
+  opacity: 0.7;
+  cursor: not-allowed;
+  filter: saturate(0.9);
+  box-shadow: none;
+}
+
+/* Make primary action full-width on small screens */
+@media (max-width:420px){
+  .actions-row{justify-content:stretch}
+  .actions-row .btn{width:100%}
+}
+
+@media (max-width:420px){
+  .create-card{padding:14px;margin:8px;width:100%}
+  .create-title{font-size:1.05rem}
+  .preview video{height:220px;object-fit:cover}
+}
+
+@media (min-width:768px){
+  .create-card{max-width:640px}
+}
